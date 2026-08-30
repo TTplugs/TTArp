@@ -1,0 +1,44 @@
+@prefix atom: <http://lv2plug.in/ns/ext/atom#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix midi: <http://lv2plug.in/ns/ext/midi#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://github.com/TTplugs/TTArp> a lv2:Plugin ; rdfs:label "TTArp" ; doap:name "TTArp" ;
+ lv2:requiredFeature <http://lv2plug.in/ns/ext/urid#map> ;
+ lv2:port
+ [ a atom:AtomPort, lv2:InputPort ; lv2:index 0 ; lv2:symbol "midi_in" ; lv2:name "MIDI In" ; lv2:designation lv2:control ; atom:bufferType atom:Sequence ; atom:supports midi:MidiEvent ],
+ [ a atom:AtomPort, lv2:OutputPort ; lv2:index 1 ; lv2:symbol "midi_out" ; lv2:name "MIDI Out" ; lv2:designation lv2:control ; atom:bufferType atom:Sequence ; atom:supports midi:MidiEvent ] .
+ # The 32 controls are intentionally macro/context controls; internal lanes do not consume ports.
+<https://github.com/TTplugs/TTArp> lv2:port
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 2 ; lv2:symbol "mode" ; lv2:name "Mode" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 3 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 3 ; lv2:symbol "style" ; lv2:name "Style" ; lv2:default 1 ; lv2:minimum 0 ; lv2:maximum 9 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 4 ; lv2:symbol "rate" ; lv2:name "Rate" ; lv2:default 3 ; lv2:minimum 0 ; lv2:maximum 6 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 5 ; lv2:symbol "gate" ; lv2:name "Gate" ; lv2:default 80 ; lv2:minimum 1 ; lv2:maximum 200 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 6 ; lv2:symbol "range" ; lv2:name "Range" ; lv2:default 1 ; lv2:minimum 1 ; lv2:maximum 5 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 7 ; lv2:symbol "transform" ; lv2:name "Transform" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 15 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 8 ; lv2:symbol "rhythm" ; lv2:name "Rhythm" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 5 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 9 ; lv2:symbol "length" ; lv2:name "Length" ; lv2:default 16 ; lv2:minimum 1 ; lv2:maximum 64 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 10 ; lv2:symbol "density" ; lv2:name "Density" ; lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 11 ; lv2:symbol "rotation" ; lv2:name "Rotation" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 63 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 12 ; lv2:symbol "probability" ; lv2:name "Probability" ; lv2:default 100 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 13 ; lv2:symbol "ratchet" ; lv2:name "Ratchet" ; lv2:default 1 ; lv2:minimum 1 ; lv2:maximum 8 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 14 ; lv2:symbol "ratchet_chance" ; lv2:name "Ratchet Chance" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 15 ; lv2:symbol "swing" ; lv2:name "Swing" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 16 ; lv2:symbol "timing_humanize" ; lv2:name "Timing Humanize" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 17 ; lv2:symbol "velocity" ; lv2:name "Velocity" ; lv2:default 100 ; lv2:minimum 1 ; lv2:maximum 127 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 18 ; lv2:symbol "velocity_variation" ; lv2:name "Velocity Variation" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 19 ; lv2:symbol "transpose" ; lv2:name "Transpose" ; lv2:default 0 ; lv2:minimum -48 ; lv2:maximum 48 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 20 ; lv2:symbol "scale" ; lv2:name "Scale" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 12 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 21 ; lv2:symbol "root" ; lv2:name "Root" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 11 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 22 ; lv2:symbol "variation" ; lv2:name "Variation" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 23 ; lv2:symbol "seed" ; lv2:name "Seed" ; lv2:default 1 ; lv2:minimum 1 ; lv2:maximum 2147483647 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 24 ; lv2:symbol "reset" ; lv2:name "Reset" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 5 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 25 ; lv2:symbol "reset_length" ; lv2:name "Reset Length" ; lv2:default 1 ; lv2:minimum 1 ; lv2:maximum 64 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 26 ; lv2:symbol "latch" ; lv2:name "Latch" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 27 ; lv2:symbol "freeze" ; lv2:name "Freeze" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 28 ; lv2:symbol "mod_a_target" ; lv2:name "Mod A Target" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 9 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 29 ; lv2:symbol "mod_a_amount" ; lv2:name "Mod A Amount" ; lv2:default 0 ; lv2:minimum -100 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 30 ; lv2:symbol "mod_b_target" ; lv2:name "Mod B Target" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 9 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 31 ; lv2:symbol "mod_b_amount" ; lv2:name "Mod B Amount" ; lv2:default 0 ; lv2:minimum -100 ; lv2:maximum 100 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 32 ; lv2:symbol "midi_channel" ; lv2:name "MIDI Channel" ; lv2:default 10 ; lv2:minimum 1 ; lv2:maximum 16 ],
+ [ a lv2:InputPort, lv2:ControlPort ; lv2:index 33 ; lv2:symbol "base_note" ; lv2:name "Base Note" ; lv2:default 36 ; lv2:minimum 0 ; lv2:maximum 127 ] .
